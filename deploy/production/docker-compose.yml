@@ -92,7 +92,7 @@ services:
 
   # ── Auth / GoTrue (STATEFUL: pinned to local) ──────────────────────────────────
   auth:
-    image: public.ecr.aws/supabase/gotrue:v2.197.0@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b
+    image: public.ecr.aws/supabase/gotrue:v2.199.0@sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
@@ -173,7 +173,7 @@ services:
   #    /mnt/stub/stub/<bucket>/<key>/<version> files resolve. Image transforms off
   #    (app uses next/image on public URLs, not Supabase render) → no imgproxy.
   storage:
-    image: public.ecr.aws/supabase/storage-api:v1.81.0@sha256:98ffec5d0678803783c30e404c27f4ec65e97efbe014088f2a86b4b8b54b9f54
+    image: public.ecr.aws/supabase/storage-api:v1.98.7@sha256:4d72e2a446855a8c5e9c91b5772b39a28e9f492ef032bb30f2bb9e9749efca6f
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
@@ -207,7 +207,7 @@ services:
 
   # ── postgres-meta (stateless; backs Studio) ────────────────────────────────────
   meta:
-    image: public.ecr.aws/supabase/postgres-meta:v0.100.0@sha256:145325b7e39f8ef4931d6e8cfd3f6f4d655de09d72a2ccc96d9513542c2202bd
+    image: public.ecr.aws/supabase/postgres-meta:v0.100.1@sha256:fb86956e979d155e44db9ab3a410177de84030472f71ef9119969c2cd50cc025
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
@@ -222,7 +222,7 @@ services:
 
   # ── Studio (PRIVATE — no nginx route; reach via SSH tunnel to kong:8000/Studio) ─
   studio:
-    image: public.ecr.aws/supabase/studio:2026.10.12-sha-3699278@sha256:948770ec467f00e6ae34c35018ef7cb23d7b30eb806b42c2cc0d7bcfdcf8a7a8
+    image: public.ecr.aws/supabase/studio:2026.11.30-sha-2135b29@sha256:4f8a96d736c1bfb5a5459c4027961b40ea5d58c8326cf7ccdd161a8f9a818925
     restart: unless-stopped
     depends_on:
       meta: { condition: service_started }
