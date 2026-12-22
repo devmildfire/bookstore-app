@@ -120,7 +120,7 @@ services:
     # because the deploy user has no passwordless sudo and the host cron daemon is off —
     # and a compose service is more reproducible anyway (see ADR-0003). Runs on start,
     # then every 6h; `timeout` guards a hung run. Reads the SA key from ./psi (ro).
-    image: node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+    image: node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
     restart: unless-stopped
     command: ["sh", "-c", "while true; do timeout 300 node /psi/psi-push.mjs || echo 'psi run failed'; sleep 21600; done"]
     volumes:
